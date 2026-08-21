@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "Backend-focused software engineer at Rillet. Erick Suarez builds scalable systems and useful products across fintech, AI, and startups.",
   openGraph: {
     title: "Erick Suarez — Software Engineer & Product Thinker",
-    description: "High-scale systems, measurable impact, and product thinking.",
+    description: "Backend systems, useful products, and work that scales.",
     url: "https://ericksuarez.com",
     siteName: "Erick Suarez",
     type: "website",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Erick Suarez — Software Engineer & Product Thinker",
-    description: "High-scale systems, measurable impact, and product thinking.",
+    description: "Backend systems, useful products, and work that scales.",
     images: ["/og.png"],
   },
 };
