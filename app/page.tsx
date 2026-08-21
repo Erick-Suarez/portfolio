@@ -15,6 +15,8 @@ const featuredWork = [
       ["02", "ML on Google Cloud"],
       ["03", "Document AI quality"],
     ],
+    href: "https://cloud.google.com/document-ai",
+    linkLabel: "Explore Document AI",
     tone: "dark",
   },
   {
@@ -25,10 +27,12 @@ const featuredWork = [
     description:
       "Led architecture and backend work across high-traffic search, staking reports, billing, and security. The work improved query performance, enabled global scale, and supported a critical institutional business line.",
     metrics: [
-      ["10×", "query performance"],
-      ["$100M+", "deals supported"],
-      ["8", "services migrated"],
+      ["01", "High-traffic performance"],
+      ["02", "Horizontal scaling"],
+      ["03", "X.509 across 8 services"],
     ],
+    href: "https://www.coinbase.com/prime",
+    linkLabel: "Explore Coinbase Prime",
     tone: "pine",
   },
 ] as const;
@@ -127,6 +131,9 @@ export default function Home() {
                 <p className="role">{work.role}</p>
                 <h3>{work.title}</h3>
                 <p className="description">{work.description}</p>
+                <a className="card-link" href={work.href} target="_blank" rel="noreferrer">
+                  {work.linkLabel} <Arrow />
+                </a>
               </div>
               <dl className="metrics">
                 {work.metrics.map(([value, label]) => (
