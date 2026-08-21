@@ -94,8 +94,9 @@ export default function Home() {
         </h1>
         <div className="hero-bottom">
           <p>
-            I&apos;m Erick, a software engineer at Rillet with experience building
-            backend systems at Google and Coinbase—and products from zero.
+            I&apos;m Erick—a software engineer by trade and a builder at heart.
+            I&apos;ve built backend systems at Rillet, Google, and Coinbase, and
+            brought products from zero to real-world use.
           </p>
           <a className="underlined-link" href="#work">
             Explore my work <Arrow down />
