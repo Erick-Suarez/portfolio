@@ -142,7 +142,7 @@ export default function Home() {
         </h1>
         <div className="hero-bottom">
           <p>
-            I&apos;m Erick—a software engineer by trade and a builder at heart.
+            I&apos;m Erick. A software engineer by trade and a builder at heart.
             I&apos;ve built backend systems at Rillet, Google, and Coinbase, and
             brought products from zero to real-world use.
           </p>
