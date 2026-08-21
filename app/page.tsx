@@ -5,37 +5,46 @@ const Arrow = ({ direction = "up" }: { direction?: "up" | "down" }) => (
 const projects = [
   {
     number: "01",
-    company: "Coinbase",
-    period: "2023—2025",
-    title: "Scaling the systems behind high-stakes finance.",
+    company: "PhotoAnalytica",
+    period: "2026—Present",
+    title: "Making passport compliance less painful.",
     description:
-      "Led architecture and backend work across activity feeds, staking reports, billing, and service security. Migrated high-traffic search to Atlas Search for up to 10× response-time gains, while shipping staking work tied to hundreds of millions in at-risk deals.",
-    tags: ["Go", "MongoDB", "AWS", "Kubernetes"],
-    variant: "coinbase",
+      "Building a guided passport-photo product that uses LLMs for compliance insights and agentic workflows for back-office operations—serving both individual travelers and passport acceptance facilities.",
+    tags: ["LLMs", "Agentic workflows", "B2C + B2B", "Product"],
+    variant: "photo",
+    href: "https://photoanalytica.com",
   },
   {
     number: "02",
-    company: "Google · Document AI",
-    period: "2020—2023",
-    title: "Making model evaluation move 10× faster.",
+    company: "Baseline",
+    period: "2023",
+    title: "A personalized ChatGPT for a changing codebase.",
     description:
-      "Built a model-based workflow that cut re-labeling time by roughly 10× and increased annotations by about 8%. Expanded testing that reduced production issues 10× and authored a defensive patent for dataset management.",
-    tags: ["Python", "Go", "TypeScript", "GCP"],
-    variant: "google",
+      "Built a developer platform for codebase questions. Improved repository embedding creation and updates by roughly 10× through differential ingestion, asynchronous computation, and flexible file filtering.",
+    tags: ["AI", "Embeddings", "Developer tools", "Product"],
+    variant: "baseline",
+    href: null,
   },
   {
     number: "03",
-    company: "PoolUp",
-    period: "2019—2022",
-    title: "From zero to a venture-backed ride-sharing product.",
+    company: "Coinbase + Google",
+    period: "2020—2025",
+    title: "Scaling systems where reliability is the product.",
     description:
-      "Co-founded PoolUp and led the software team through product development and deployment—securing $50,000 in venture funding and growing the platform to more than 250 completed rides.",
-    tags: ["React", "Node.js", "AWS", "Founder"],
-    variant: "poolup",
+      "Led high-traffic architecture at Coinbase—including a search migration with up to 10× faster queries—and built ML evaluation workflows at Google that cut re-labeling time by roughly 10× and production issues by 10×.",
+    tags: ["Go", "Python", "MongoDB", "Distributed systems"],
+    variant: "systems",
+    href: null,
   },
 ] as const;
 
 const experience = [
+  {
+    company: "Rillet",
+    role: "Software Engineer",
+    period: "Aug 2026 — Present",
+    focus: "Backend software engineering · Current role",
+  },
   {
     company: "Coinbase",
     role: "Software Engineer",
@@ -57,39 +66,42 @@ const experience = [
 ] as const;
 
 function ProjectVisual({ variant }: { variant: (typeof projects)[number]["variant"] }) {
-  if (variant === "coinbase") {
+  if (variant === "photo") {
     return (
-      <div className="scale-visual" aria-hidden="true">
-        <div className="scale-line line-a"><span /><span /><span /><span /></div>
-        <div className="scale-line line-b"><span /><span /><span /></div>
-        <div className="metric metric-a"><strong>10×</strong><small>query speed</small></div>
-        <div className="metric metric-b"><strong>8</strong><small>services migrated</small></div>
-        <div className="metric metric-c"><strong>0</strong><small>downtime</small></div>
+      <div className="passport-visual" aria-hidden="true">
+        <div className="passport-frame">
+          <span className="corner corner-tl" /><span className="corner corner-tr" />
+          <span className="corner corner-bl" /><span className="corner corner-br" />
+          <div className="portrait-shape"><i /></div>
+          <p>COMPLIANCE CHECK</p>
+          <strong>PASS</strong>
+        </div>
+        <div className="agent-chip">LLM INSIGHTS</div>
+        <div className="facility-chip">B2C <span>+</span> B2B</div>
       </div>
     );
   }
 
-  if (variant === "google") {
+  if (variant === "baseline") {
     return (
-      <div className="model-visual" aria-hidden="true">
-        <span className="model-ring ring-one" />
-        <span className="model-ring ring-two" />
-        <span className="model-ring ring-three" />
-        <div className="model-core">AI</div>
-        <p><strong>~10×</strong> faster re-labeling</p>
+      <div className="baseline-visual" aria-hidden="true">
+        <div className="repo-card">
+          <p>REPOSITORY / Δ</p>
+          <span /><span /><span /><span /><span />
+        </div>
+        <div className="baseline-metric"><strong>~10×</strong><small>faster ingestion</small></div>
+        <div className="chat-chip">ASK → ANSWER</div>
       </div>
     );
   }
 
   return (
-    <div className="route-visual" aria-hidden="true">
-      <div className="route-grid" />
-      <span className="route route-one" />
-      <span className="route route-two" />
-      <span className="route-node node-a" />
-      <span className="route-node node-b" />
-      <div className="funding-metric"><strong>$50K</strong><small>venture backed</small></div>
-      <div className="rides-metric"><strong>250+</strong><small>completed rides</small></div>
+    <div className="scale-visual" aria-hidden="true">
+      <div className="scale-line line-a"><span /><span /><span /><span /></div>
+      <div className="scale-line line-b"><span /><span /><span /></div>
+      <div className="metric metric-a"><strong>10×</strong><small>query speed</small></div>
+      <div className="metric metric-b"><strong>10×</strong><small>fewer issues</small></div>
+      <div className="metric metric-c"><strong>~10×</strong><small>re-labeling</small></div>
     </div>
   );
 }
@@ -105,7 +117,7 @@ export default function Home() {
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#about">About</a>
-          <a className="nav-external" href="https://github.com/erick-suarez" target="_blank" rel="noreferrer">
+          <a className="nav-external nav-github" href="https://github.com/erick-suarez" target="_blank" rel="noreferrer">
             GitHub <Arrow />
           </a>
           <a className="nav-external" href="https://www.linkedin.com/in/erick-suarez" target="_blank" rel="noreferrer">
@@ -116,7 +128,7 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-topline">
-          <p className="eyebrow"><span className="status-dot" /> Software engineer · Systems + product</p>
+          <p className="eyebrow"><span className="status-dot" /> Builder · Backend software engineer</p>
           <p className="folio">Portfolio / 2026</p>
         </div>
 
@@ -127,9 +139,9 @@ export default function Home() {
 
         <div className="hero-footer">
           <p>
-            I&apos;m Erick—a software engineer who has scaled financial systems at
-            Coinbase, improved ML infrastructure at Google, and co-founded a
-            venture-backed product from zero.
+            I&apos;m Erick—a backend-focused software engineer at Rillet. I&apos;ve
+            scaled financial systems at Coinbase, built ML infrastructure at
+            Google, and taken products from idea to venture-backed reality.
           </p>
           <a className="text-link" href="#work">Selected work <Arrow direction="down" /></a>
         </div>
@@ -157,6 +169,11 @@ export default function Home() {
                 <ul aria-label="Technologies and disciplines">
                   {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>
+                {project.href ? (
+                  <a className="project-link" href={project.href} target="_blank" rel="noreferrer">
+                    Visit project <Arrow />
+                  </a>
+                ) : null}
               </div>
             </article>
           ))}
@@ -217,17 +234,18 @@ export default function Home() {
 
         <div className="about-grid">
           <div className="about-statement">
-            <p>I&apos;m most at home turning complex, high-stakes systems into something teams can trust.</p>
+          <p>I&apos;m most at home turning consequential problems into systems people can trust.</p>
             <div className="about-stamp" aria-hidden="true"><span>ES</span></div>
           </div>
           <div className="about-copy">
             <p>
               My background spans distributed backend systems, ML tooling,
-              frontend product work, and founding a company. The thread through
-              all of it is simple: find the consequential problem, make it clear,
-              and follow through.
+              product work, and building startups across teams of very different
+              sizes. I want that experience to compound toward missions with a
+              lasting, positive impact.
             </p>
             <dl>
+              <div><dt>Based in</dt><dd>San Francisco Bay Area</dd></div>
               <div><dt>Core strengths</dt><dd>Systems, backend, product engineering</dd></div>
               <div><dt>Languages</dt><dd>Go, Python, TypeScript</dd></div>
               <div><dt>Education</dt><dd>B.S. Computer Science · UC Santa Barbara</dd></div>

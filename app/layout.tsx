@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ericksuarez.com"),
   title: "Erick Suarez — Software Engineer & Product Thinker",
   description:
-    "Software engineer Erick Suarez has scaled financial systems at Coinbase, improved ML infrastructure at Google, and built a venture-backed product from zero.",
+    "Backend-focused software engineer at Rillet. Erick Suarez builds scalable systems and useful products across fintech, AI, and startups.",
   openGraph: {
     title: "Erick Suarez — Software Engineer & Product Thinker",
     description: "High-scale systems, measurable impact, and product thinking.",
