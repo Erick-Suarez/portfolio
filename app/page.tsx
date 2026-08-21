@@ -145,7 +145,7 @@ export default function Home() {
         <div className="hero-bottom">
           <p>
             I&apos;m Erick. I build backend systems and zero-to-one products.
-            Previously scaling infrastructure at Google and Coinbase. Currently
+            Previously built applications, improved ML data quality, and scaled infrastructure at Google and Coinbase. Currently
             engineering at Rillet.
           </p>
           <a className="underlined-link" href="#work">
