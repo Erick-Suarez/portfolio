@@ -122,7 +122,8 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Erick Suarez, home">
-          Erick Suarez
+          <span className="brand-mark" aria-hidden="true" />
+          <span>Erick Suarez</span>
         </a>
         <nav aria-label="Primary navigation">
           <a href="#work">Work</a>
