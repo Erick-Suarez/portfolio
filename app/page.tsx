@@ -7,6 +7,7 @@ const featuredWork = [
     company: "Google",
     role: "Software Engineer",
     period: "2020—2023",
+    technologies: ["Go", "Python", "TypeScript", "GCP"],
     title: "Turning research and complex systems into reliable products.",
     description:
       "Built a full-stack admin app for a DeepMind robotics team, productionized a research ML algorithm on Google Cloud, and drove data-quality work for Document AI—including a model-based re-labeling project that cut rework by roughly 10×.",
@@ -23,6 +24,7 @@ const featuredWork = [
     company: "Coinbase",
     role: "Software Engineer",
     period: "2023—2025",
+    technologies: ["Go", "MongoDB", "AWS"],
     title: "Financial infrastructure designed for real-world scale.",
     description:
       "Led architecture and backend work across high-traffic search, staking reports, billing, and security. The work improved query performance, enabled global scale, and supported a critical institutional business line.",
@@ -142,9 +144,9 @@ export default function Home() {
         </h1>
         <div className="hero-bottom">
           <p>
-            I&apos;m Erick. A software engineer by trade and a builder at heart.
-            I&apos;ve built backend systems at Rillet, Google, and Coinbase, and
-            brought products from zero to real-world use.
+            I&apos;m Erick. I build backend systems and zero-to-one products.
+            Previously scaling infrastructure at Google and Coinbase. Currently
+            engineering at Rillet.
           </p>
           <a className="underlined-link" href="#work">
             Explore my work <Arrow down />
@@ -167,6 +169,11 @@ export default function Home() {
               </div>
               <div className="card-copy">
                 <p className="role">{work.role}</p>
+                <ul className="tech-stack" aria-label={`${work.company} technologies`}>
+                  {work.technologies.map((technology) => (
+                    <li key={technology}>{technology}</li>
+                  ))}
+                </ul>
                 <h3>{work.title}</h3>
                 <p className="description">{work.description}</p>
                 <a className="card-link" href={work.href} target="_blank" rel="noreferrer">
@@ -247,7 +254,6 @@ export default function Home() {
             <dl className="details">
               <div><dt>Currently</dt><dd>Software Engineer at Rillet</dd></div>
               <div><dt>Strengths</dt><dd>Backend systems, product engineering</dd></div>
-              <div><dt>Languages</dt><dd>Go, Python, TypeScript</dd></div>
               <div><dt>Education</dt><dd>B.S. Computer Science, UC Santa Barbara</dd></div>
             </dl>
           </div>
