@@ -78,7 +78,7 @@ const projects = [
       "A long-distance ride-sharing platform for college communities. Led a team of 8+ backend and frontend engineers through product development and deployment.",
     detail: "$50K raised · 250+ rides",
     status: "Sunset",
-    href: null,
+    href: "https://www.instagram.com/poolupofficial/",
   },
 ] as const;
 
