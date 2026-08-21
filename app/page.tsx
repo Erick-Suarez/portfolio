@@ -56,7 +56,7 @@ const projects = [
     type: "Founder · Personal finance · macOS",
     description:
       "A local-first Mac app that brings assets, liabilities, allocation, and net worth into one calm, private view.",
-    detail: "Local-first · Private by architecture",
+    detail: "Local-first · Private by design",
     status: "Active",
     href: "https://foundation-beta-0.vercel.app/",
   },
@@ -215,18 +215,18 @@ export default function Home() {
               <p className="project-index">0{index + 1}</p>
               <div className="project-title">
                 <h3>{project.name}</h3>
-                <div className="project-labels">
-                  <p>{project.type}</p>
+                <p>{project.type}</p>
+              </div>
+              <p className="project-description">{project.description}</p>
+              <div className="project-end">
+                <p>{project.detail}</p>
+                <div className="project-lifecycle">
+                  <p>{project.period}</p>
                   <span className={`status status-${project.status.toLowerCase()}`}>
                     {project.status === "Active" ? <ActiveIcon /> : <SunsetIcon />}
                     {project.status}
                   </span>
                 </div>
-              </div>
-              <p className="project-description">{project.description}</p>
-              <div className="project-end">
-                <p>{project.detail}</p>
-                <p>{project.period}</p>
                 {project.href ? (
                   <a href={project.href} target="_blank" rel="noreferrer">
                     Visit <Arrow />
