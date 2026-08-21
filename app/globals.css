@@ -22,6 +22,7 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 2px solid var(--pine); outline-offset: 5px; }
+.arrow { font-family: var(--font-geist-sans), Arial, sans-serif; font-variant-emoji: text; }
 ::selection { background: var(--moss); color: white; }
 main { width: min(100% - 48px, 1340px); margin: 0 auto; }
 
@@ -181,7 +182,11 @@ footer p { margin: 0; } footer p:nth-child(2) { text-align: center; } footer a {
   .featured-card { min-height: 600px; padding: 22px; }.card-copy { margin-bottom: 52px; }.card-copy h3 { font-size: 44px; }.metrics dd { max-width: 70px; }
   .project-row { grid-template-columns: 36px 1fr; gap: 15px; }.project-description { grid-column: 2; }.project-end { grid-column: 2; display: block; }.project-lifecycle { justify-content: flex-start; margin-top: 4px; }.project-end a { margin-top: 18px; }
   .about-grid { gap: 50px; }.about-lead { font-size: 46px; }.details div { grid-template-columns: 1fr; gap: 6px; }
-  .contact { padding: 78px 0 65px; }.contact h2 { font-size: 82px; }.contact > div { display: block; }.contact > div > a:not(.underlined-link) { margin-top: 28px; }
+  .contact { padding: 64px 0 56px; }
+  .contact h2 { margin: 22px 0 40px; font-size: clamp(62px, 18vw, 74px); line-height: .92; white-space: nowrap; }
+  .contact > div { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .contact > div > a { white-space: nowrap; }
+  .contact > div > a:not(.underlined-link) { margin-top: 0; }
   footer { grid-template-columns: 1fr 1fr; }footer p:nth-child(2) { display: none; }
 }
 

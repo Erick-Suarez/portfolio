@@ -1,5 +1,5 @@
 const Arrow = ({ down = false }: { down?: boolean }) => (
-  <span aria-hidden="true">{down ? "↓" : "↗"}</span>
+  <span className="arrow" aria-hidden="true">{down ? "↓\uFE0E" : "↗\uFE0E"}</span>
 );
 
 const featuredWork = [
