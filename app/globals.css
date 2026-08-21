@@ -69,8 +69,8 @@ h1 span { display: block; color: var(--bark); font-family: Georgia, "Times New R
 .underlined-link:hover { gap: 36px; }
 
 .section { padding: 104px 0; border-top: 1px solid var(--line); }
-.section-heading { display: grid; grid-template-columns: 1fr 3fr; margin-bottom: 40px; }
-.section-heading p { margin: 4px 0 0; color: var(--muted); font: 9px var(--font-geist-mono), monospace; text-transform: uppercase; letter-spacing: .08em; }
+.section-heading { display: grid; grid-template-columns: minmax(140px, 180px) 1fr; gap: 24px; align-items: baseline; margin-bottom: 40px; }
+.section-heading p { margin: 0; color: var(--muted); font: 9px var(--font-geist-mono), monospace; text-transform: uppercase; letter-spacing: .08em; }
 .section-heading h2 { margin: 0; font-size: clamp(30px, 3.2vw, 46px); font-weight: 500; letter-spacing: -.05em; }
 
 .featured-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -103,9 +103,40 @@ h1 span { display: block; color: var(--bark); font-family: Georgia, "Times New R
 .project-title h3 { margin: 0 0 8px; font-size: clamp(25px, 2.8vw, 40px); font-weight: 500; letter-spacing: -.05em; }
 .project-title p, .project-description, .project-end p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .project-labels { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
-.status { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font: 8px var(--font-geist-mono), monospace; text-transform: uppercase; letter-spacing: .06em; }
-.status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--bark); }
-.status-active::before { background: var(--pine); }
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font: 8px var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-weight: 550;
+  line-height: 1;
+}
+.status-active {
+  color: var(--pine);
+  background: rgba(41, 67, 52, 0.08);
+  border: 1px solid rgba(41, 67, 52, 0.22);
+}
+.status-sunset {
+  color: var(--bark);
+  background: rgba(117, 95, 75, 0.09);
+  border: 1px solid rgba(117, 95, 75, 0.22);
+}
+.status-icon {
+  display: inline-block;
+  flex-shrink: 0;
+}
+@keyframes activePulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.18); }
+}
+.status-active .status-icon circle:last-child {
+  animation: activePulse 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
 .project-description { max-width: 520px; font-size: 13px; }
 .project-end { text-align: right; }
 .project-end p:first-child { color: var(--bark); font-weight: 600; }
@@ -133,6 +164,7 @@ footer p { margin: 0; } footer p:nth-child(2) { text-align: center; } footer a {
 
 @media (max-width: 860px) {
   nav a:nth-child(-n+3) { display: none; }
+  .section-heading { grid-template-columns: 140px 1fr; gap: 16px; }
   .featured-grid { grid-template-columns: 1fr; }
   .featured-card { min-height: 590px; }
   .project-row { grid-template-columns: 40px 1fr 1.4fr; }
@@ -146,7 +178,7 @@ footer p { margin: 0; } footer p:nth-child(2) { text-align: center; } footer a {
   .hero { min-height: calc(100svh - 72px); padding: 30px 0; }.hero-meta p:last-child { display: none; }
   .orbit-marker { display: none; }
   h1 { margin: 44px 0; font-size: clamp(54px, 16.5vw, 84px); }.hero-bottom { display: block; }.hero-bottom .underlined-link { margin-top: 30px; }
-  .section { padding: 72px 0; }.section-heading { grid-template-columns: 52px 1fr; margin-bottom: 30px; }
+  .section { padding: 72px 0; }.section-heading { grid-template-columns: 1fr; gap: 6px; margin-bottom: 24px; }
   .featured-card { min-height: 600px; padding: 22px; }.card-copy { margin-bottom: 52px; }.card-copy h3 { font-size: 44px; }.metrics dd { max-width: 70px; }
   .project-row { grid-template-columns: 36px 1fr; gap: 15px; }.project-description { grid-column: 2; }.project-end { grid-column: 2; display: block; }.project-end p + p { margin-top: 4px; }
   .about-grid { gap: 50px; }.about-lead { font-size: 46px; }.details div { grid-template-columns: 1fr; gap: 6px; }

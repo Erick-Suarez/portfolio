@@ -40,7 +40,7 @@ const featuredWork = [
 const projects = [
   {
     name: "PhotoAnalytica",
-    period: "2026",
+    period: "2026-present",
     type: "Founder · Consumer Utility · AI",
     description:
       "A guided passport-photo product that uses LLMs for compliance insights and agentic operational workflows.",
@@ -50,7 +50,7 @@ const projects = [
   },
   {
     name: "Baseline",
-    period: "2023",
+    period: "2023-2023",
     type: "Founder · Developer tools · AI",
     description:
       "An LLM-powered developer platform that stayed current as a codebase changed—helping teams debug issues, build features, and onboard engineers faster.",
@@ -69,6 +69,41 @@ const projects = [
     href: null,
   },
 ] as const;
+
+const ActiveIcon = () => (
+  <svg
+    width="11"
+    height="11"
+    viewBox="0 0 16 16"
+    fill="none"
+    aria-hidden="true"
+    className="status-icon"
+  >
+    <circle cx="8" cy="8" r="3.2" fill="currentColor" />
+    <circle cx="8" cy="8" r="6.2" stroke="currentColor" strokeWidth="1.3" opacity="0.45" />
+  </svg>
+);
+
+const SunsetIcon = () => (
+  <svg
+    width="11"
+    height="11"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    className="status-icon"
+  >
+    <path d="M2 13.5h12" />
+    <path d="M4.5 13.5a3.5 3.5 0 0 1 7 0" />
+    <path d="M8 2.5v3.5" />
+    <path d="m4.8 5.5 1.8 1.8" />
+    <path d="m11.2 5.5-1.8 1.8" />
+  </svg>
+);
 
 export default function Home() {
   return (
@@ -166,6 +201,7 @@ export default function Home() {
                 <div className="project-labels">
                   <p>{project.type}</p>
                   <span className={`status status-${project.status.toLowerCase()}`}>
+                    {project.status === "Active" ? <ActiveIcon /> : <SunsetIcon />}
                     {project.status}
                   </span>
                 </div>
