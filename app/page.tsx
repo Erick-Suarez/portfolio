@@ -7,13 +7,13 @@ const featuredWork = [
     company: "Google",
     role: "Software Engineer",
     period: "2020—2023",
-    title: "Machine learning infrastructure that made teams faster.",
+    title: "Turning research and complex systems into reliable products.",
     description:
-      "Built a model-based workflow for Document AI that cut re-labeling time by roughly 10× and increased annotations by about 8%. Expanded test coverage for deployed models, reducing production issues by 10×.",
+      "Built a full-stack admin app for a DeepMind robotics team, productionized a research ML algorithm on Google Cloud, and drove data-quality work for Document AI—including a model-based re-labeling project that cut rework by roughly 10×.",
     metrics: [
-      ["~10×", "faster re-labeling"],
-      ["10×", "fewer production issues"],
-      ["+8%", "annotations"],
+      ["01", "Robotics admin tooling"],
+      ["02", "ML on Google Cloud"],
+      ["03", "Document AI quality"],
     ],
     tone: "dark",
   },
