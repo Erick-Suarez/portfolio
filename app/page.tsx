@@ -51,6 +51,16 @@ const projects = [
     href: "https://photoanalytica.com",
   },
   {
+    name: "Foundation",
+    period: "2026-present",
+    type: "Founder · Personal finance · macOS",
+    description:
+      "A local-first Mac app that brings assets, liabilities, allocation, and net worth into one calm, private view.",
+    detail: "Local-first · Private by architecture",
+    status: "Active",
+    href: "https://foundation-beta-0.vercel.app/",
+  },
+  {
     name: "Baseline",
     period: "2023-2023",
     type: "Founder · Developer tools · AI",
