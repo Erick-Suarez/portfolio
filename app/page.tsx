@@ -39,31 +39,34 @@ const featuredWork = [
 
 const projects = [
   {
+    name: "PhotoAnalytica",
+    period: "2026",
+    type: "Founder · Consumer Utility · AI",
+    description:
+      "A guided passport-photo product that uses LLMs for compliance insights and agentic operational workflows.",
+    detail: "1,000+ passport photos processed",
+    status: "Active",
+    href: "https://photoanalytica.com",
+  },
+  {
     name: "Baseline",
     period: "2023",
-    type: "Developer tools · AI",
+    type: "Founder · Developer tools · AI",
     description:
-      "A personalized ChatGPT for codebases that stay current as the code changes. Differential ingestion and asynchronous computation made embedding updates roughly 10× faster.",
-    detail: "~10× faster ingestion",
-    href: null,
+      "An LLM-powered developer platform that stayed current as a codebase changed—helping teams debug issues, build features, and onboard engineers faster.",
+    detail: "10+ teams onboarded",
+    status: "Sunset",
+    href: "https://github.com/Erick-Suarez/baseline",
   },
   {
     name: "PoolUp",
     period: "2019—2022",
-    type: "Co-founder · Mobility",
+    type: "Founder · Rideshare",
     description:
-      "A ride-sharing platform taken from idea through deployment. Led the engineering team, secured $50,000 in venture funding, and grew the service to more than 250 completed rides.",
+      "A long-distance ride-sharing platform for college communities. Led a team of 8+ backend and frontend engineers through product development and deployment.",
     detail: "$50K raised · 250+ rides",
+    status: "Sunset",
     href: null,
-  },
-  {
-    name: "PhotoAnalytica",
-    period: "2026—Present",
-    type: "Founder project · AI",
-    description:
-      "A guided passport-photo product using LLMs for compliance insights and agentic workflows to reduce operational friction for travelers and passport acceptance facilities.",
-    detail: "B2C + B2B",
-    href: "https://photoanalytica.com",
   },
 ] as const;
 
@@ -160,7 +163,12 @@ export default function Home() {
               <p className="project-index">0{index + 1}</p>
               <div className="project-title">
                 <h3>{project.name}</h3>
-                <p>{project.type}</p>
+                <div className="project-labels">
+                  <p>{project.type}</p>
+                  <span className={`status status-${project.status.toLowerCase()}`}>
+                    {project.status}
+                  </span>
+                </div>
               </div>
               <p className="project-description">{project.description}</p>
               <div className="project-end">
