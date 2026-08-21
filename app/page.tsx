@@ -2,26 +2,97 @@ const Arrow = ({ direction = "up" }: { direction?: "up" | "down" }) => (
   <span aria-hidden="true">{direction === "up" ? "↗" : "↓"}</span>
 );
 
-const projectDetails = [
+const projects = [
   {
     number: "01",
-    eyebrow: "Featured · 2026",
-    title: "A clearer digital home.",
+    company: "Coinbase",
+    period: "2023—2025",
+    title: "Scaling the systems behind high-stakes finance.",
     description:
-      "A focused portfolio that turns a professional timeline, point of view, and selected work into a story a hiring manager can scan in minutes.",
-    tags: ["Product direction", "Design", "Frontend"],
-    variant: "feature",
+      "Led architecture and backend work across activity feeds, staking reports, billing, and service security. Migrated high-traffic search to Atlas Search for up to 10× response-time gains, while shipping staking work tied to hundreds of millions in at-risk deals.",
+    tags: ["Go", "MongoDB", "AWS", "Kubernetes"],
+    variant: "coinbase",
   },
   {
     number: "02",
-    eyebrow: "Ongoing practice",
-    title: "AI workflow lab",
+    company: "Google · Document AI",
+    period: "2020—2023",
+    title: "Making model evaluation move 10× faster.",
     description:
-      "Experiments in making ambitious work more legible and less repetitive—using AI as a collaborator without outsourcing judgment.",
-    tags: ["AI", "Prototyping", "Systems"],
-    variant: "lab",
+      "Built a model-based workflow that cut re-labeling time by roughly 10× and increased annotations by about 8%. Expanded testing that reduced production issues 10× and authored a defensive patent for dataset management.",
+    tags: ["Python", "Go", "TypeScript", "GCP"],
+    variant: "google",
+  },
+  {
+    number: "03",
+    company: "PoolUp",
+    period: "2019—2022",
+    title: "From zero to a venture-backed ride-sharing product.",
+    description:
+      "Co-founded PoolUp and led the software team through product development and deployment—securing $50,000 in venture funding and growing the platform to more than 250 completed rides.",
+    tags: ["React", "Node.js", "AWS", "Founder"],
+    variant: "poolup",
   },
 ] as const;
+
+const experience = [
+  {
+    company: "Coinbase",
+    role: "Software Engineer",
+    period: "Sep 2023 — Sep 2025",
+    focus: "High-scale backend systems · Staking · Billing · Reliability",
+  },
+  {
+    company: "Google",
+    role: "Software Engineer",
+    period: "Oct 2020 — Jan 2023",
+    focus: "Document AI · ML evaluation · Developer tooling · Robotics",
+  },
+  {
+    company: "PoolUp",
+    role: "Co-Founder",
+    period: "Jun 2019 — Dec 2022",
+    focus: "Product development · Team leadership · Fundraising",
+  },
+] as const;
+
+function ProjectVisual({ variant }: { variant: (typeof projects)[number]["variant"] }) {
+  if (variant === "coinbase") {
+    return (
+      <div className="scale-visual" aria-hidden="true">
+        <div className="scale-line line-a"><span /><span /><span /><span /></div>
+        <div className="scale-line line-b"><span /><span /><span /></div>
+        <div className="metric metric-a"><strong>10×</strong><small>query speed</small></div>
+        <div className="metric metric-b"><strong>8</strong><small>services migrated</small></div>
+        <div className="metric metric-c"><strong>0</strong><small>downtime</small></div>
+      </div>
+    );
+  }
+
+  if (variant === "google") {
+    return (
+      <div className="model-visual" aria-hidden="true">
+        <span className="model-ring ring-one" />
+        <span className="model-ring ring-two" />
+        <span className="model-ring ring-three" />
+        <div className="model-core">AI</div>
+        <p><strong>~10×</strong> faster re-labeling</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="route-visual" aria-hidden="true">
+      <div className="route-grid" />
+      <span className="route route-one" />
+      <span className="route route-two" />
+      <span className="route-node node-a" />
+      <span className="route-node node-b" />
+      <div className="funding-metric"><strong>$50K</strong><small>venture backed</small></div>
+      <div className="rides-metric"><strong>250+</strong><small>completed rides</small></div>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -32,13 +103,12 @@ export default function Home() {
         </a>
         <nav aria-label="Primary navigation">
           <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
           <a href="#about">About</a>
-          <a
-            className="nav-external"
-            href="https://www.linkedin.com/in/erick-suarez"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a className="nav-external" href="https://github.com/erick-suarez" target="_blank" rel="noreferrer">
+            GitHub <Arrow />
+          </a>
+          <a className="nav-external" href="https://www.linkedin.com/in/erick-suarez" target="_blank" rel="noreferrer">
             LinkedIn <Arrow />
           </a>
         </nav>
@@ -46,171 +116,121 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-topline">
-          <p className="eyebrow">
-            <span className="status-dot" /> Software engineer · Product thinker
-          </p>
+          <p className="eyebrow"><span className="status-dot" /> Software engineer · Systems + product</p>
           <p className="folio">Portfolio / 2026</p>
         </div>
 
         <h1>
           I build useful things
-          <span>—and sweat the details.</span>
+          <span>—and scale what matters.</span>
         </h1>
 
         <div className="hero-footer">
           <p>
-            I&apos;m Erick, a builder focused on thoughtful digital products,
-            clear systems, and technology that feels human.
+            I&apos;m Erick—a software engineer who has scaled financial systems at
+            Coinbase, improved ML infrastructure at Google, and co-founded a
+            venture-backed product from zero.
           </p>
-          <a className="text-link" href="#work">
-            Selected work <Arrow direction="down" />
-          </a>
+          <a className="text-link" href="#work">Selected work <Arrow direction="down" /></a>
         </div>
       </section>
 
       <section className="work section" id="work" aria-labelledby="work-title">
         <div className="section-label">
           <span>01</span>
-          <h2 id="work-title">Selected work &amp; ongoing practice</h2>
-          <p>Clarity first. Craft all the way through.</p>
+          <h2 id="work-title">Selected impact</h2>
+          <p>Real systems. Measurable outcomes.</p>
         </div>
 
         <div className="projects">
-          {projectDetails.map((project) => (
+          {projects.map((project) => (
             <article className={`project project-${project.variant}`} key={project.number}>
               <div className="project-head">
-                <span>{project.number} / 02</span>
-                <span>{project.eyebrow}</span>
+                <span>{project.number} / 03</span>
+                <span>{project.company}</span>
+                <span>{project.period}</span>
               </div>
-
-              {project.variant === "feature" ? (
-                <div className="portfolio-window" aria-hidden="true">
-                  <div className="window-bar">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <div className="window-body">
-                    <p>ERICK SUAREZ</p>
-                    <strong>USEFUL THINGS.</strong>
-                    <i>DETAILS.</i>
-                    <div className="window-rule" />
-                  </div>
-                </div>
-              ) : (
-                <div className="lab-visual" aria-hidden="true">
-                  <span className="lab-ring ring-one" />
-                  <span className="lab-ring ring-two" />
-                  <span className="lab-ring ring-three" />
-                  <i>HUMAN</i>
-                  <b>+</b>
-                  <em>AI</em>
-                </div>
-              )}
-
+              <ProjectVisual variant={project.variant} />
               <div className="project-copy">
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <ul aria-label="Project disciplines">
-                  {project.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
+                <ul aria-label="Technologies and disciplines">
+                  {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>
               </div>
             </article>
           ))}
         </div>
+      </section>
 
-        <aside className="work-note">
-          <p>
-            More case studies are being shaped for public release. In the
-            meantime, LinkedIn has the full professional timeline.
-          </p>
-          <a
-            className="text-link"
-            href="https://www.linkedin.com/in/erick-suarez"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Full experience <Arrow />
-          </a>
-        </aside>
+      <section className="experience section" id="experience" aria-labelledby="experience-title">
+        <div className="section-label">
+          <span>02</span>
+          <h2 id="experience-title">Experience</h2>
+          <p>From infrastructure to product.</p>
+        </div>
+
+        <div className="experience-list">
+          {experience.map((item, index) => (
+            <article className="experience-row" key={item.company}>
+              <span className="experience-index">0{index + 1}</span>
+              <div>
+                <h3>{item.company}</h3>
+                <p>{item.role}</p>
+              </div>
+              <p className="experience-focus">{item.focus}</p>
+              <time>{item.period}</time>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="approach section" aria-labelledby="approach-title">
         <div className="section-label">
-          <span>02</span>
+          <span>03</span>
           <h2 id="approach-title">How I work</h2>
           <p>Good work is a team sport.</p>
         </div>
 
         <div className="approach-intro">
-          <h3>
-            The best work feels obvious
-            <span>after the hard thinking.</span>
-          </h3>
+          <h3>The best work feels obvious<span>after the hard thinking.</span></h3>
           <p>
-            I like the part where a fuzzy problem becomes a clear system. I
-            move between product questions, interface details, and
-            implementation—keeping the whole experience in view.
+            I like the part where a fuzzy problem becomes a clear system—from
+            database architecture and migrations to the product experience on
+            the other side. I keep the whole system in view.
           </p>
         </div>
 
         <ol className="principles">
-          <li>
-            <span>01</span>
-            <h4>Start with the why</h4>
-            <p>Understand the real problem before getting attached to a solution.</p>
-          </li>
-          <li>
-            <span>02</span>
-            <h4>Make it legible</h4>
-            <p>Clear thinking, clear communication, and interfaces that explain themselves.</p>
-          </li>
-          <li>
-            <span>03</span>
-            <h4>Care past “done”</h4>
-            <p>Details are part of the function. Polish is how trust becomes visible.</p>
-          </li>
+          <li><span>01</span><h4>Start with the why</h4><p>Understand the real problem before getting attached to a solution.</p></li>
+          <li><span>02</span><h4>Design for scale</h4><p>Build for today without closing off the system tomorrow will need.</p></li>
+          <li><span>03</span><h4>Care past “done”</h4><p>Reliability, clarity, and polish are all different ways of earning trust.</p></li>
         </ol>
       </section>
 
       <section className="about section" id="about" aria-labelledby="about-title">
         <div className="section-label light-label">
-          <span>03</span>
+          <span>04</span>
           <h2 id="about-title">A little about me</h2>
           <p>Builder by default. Curious by nature.</p>
         </div>
 
         <div className="about-grid">
           <div className="about-statement">
-            <p>
-              I&apos;m most at home where engineering, product, and craft overlap.
-            </p>
-            <div className="about-stamp" aria-hidden="true">
-              <span>ES</span>
-            </div>
+            <p>I&apos;m most at home turning complex, high-stakes systems into something teams can trust.</p>
+            <div className="about-stamp" aria-hidden="true"><span>ES</span></div>
           </div>
           <div className="about-copy">
             <p>
-              I care about building the right thing, building it well, and
-              making the process feel calm for the people around me. The tools
-              can change. The standard doesn&apos;t.
+              My background spans distributed backend systems, ML tooling,
+              frontend product work, and founding a company. The thread through
+              all of it is simple: find the consequential problem, make it clear,
+              and follow through.
             </p>
-
             <dl>
-              <div>
-                <dt>Current focus</dt>
-                <dd>Product engineering</dd>
-              </div>
-              <div>
-                <dt>Working style</dt>
-                <dd>Calm, collaborative, direct</dd>
-              </div>
-              <div>
-                <dt>Optimizes for</dt>
-                <dd>Clarity, momentum, craft</dd>
-              </div>
+              <div><dt>Core strengths</dt><dd>Systems, backend, product engineering</dd></div>
+              <div><dt>Languages</dt><dd>Go, Python, TypeScript</dd></div>
+              <div><dt>Education</dt><dd>B.S. Computer Science · UC Santa Barbara</dd></div>
             </dl>
           </div>
         </div>
@@ -218,18 +238,15 @@ export default function Home() {
 
       <section className="contact" aria-labelledby="contact-title">
         <p className="eyebrow">Let&apos;s make something useful</p>
-        <h2 id="contact-title">
-          Have a hard problem
-          <span>worth making simple?</span>
-        </h2>
-        <a
-          className="contact-link"
-          href="https://www.linkedin.com/in/erick-suarez"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Start a conversation <Arrow />
-        </a>
+        <h2 id="contact-title">Have a hard problem<span>worth making simple?</span></h2>
+        <div className="contact-actions">
+          <a className="contact-link" href="https://www.linkedin.com/in/erick-suarez" target="_blank" rel="noreferrer">
+            Start a conversation <Arrow />
+          </a>
+          <a className="secondary-link" href="https://github.com/erick-suarez" target="_blank" rel="noreferrer">
+            Explore GitHub <Arrow />
+          </a>
+        </div>
       </section>
 
       <footer>

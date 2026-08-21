@@ -16,10 +16,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ericksuarez.com"),
   title: "Erick Suarez — Software Engineer & Product Thinker",
   description:
-    "Erick Suarez builds thoughtful digital products, clear systems, and technology that feels human.",
+    "Software engineer Erick Suarez has scaled financial systems at Coinbase, improved ML infrastructure at Google, and built a venture-backed product from zero.",
   openGraph: {
     title: "Erick Suarez — Software Engineer & Product Thinker",
-    description: "I build useful things—and sweat the details.",
+    description: "High-scale systems, measurable impact, and product thinking.",
     url: "https://ericksuarez.com",
     siteName: "Erick Suarez",
     type: "website",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Erick Suarez — Software Engineer & Product Thinker",
-    description: "I build useful things—and sweat the details.",
+    description: "High-scale systems, measurable impact, and product thinking.",
     images: ["/og.png"],
   },
 };
