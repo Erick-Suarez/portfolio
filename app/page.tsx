@@ -184,18 +184,14 @@ export default function Home() {
               My background spans distributed backend systems, ML tooling,
               developer products, and startups. I&apos;m most useful where a messy,
               consequential problem needs both technical depth and clear product
-              judgment.
+              judgment. That desire to work on consequential problems is
+              personal.
             </p>
             <p className="origin-note">
               My parents came to the United States from Latin America with very
               little. Their decision gave me opportunities they didn&apos;t have,
               and it left me with a simple perspective: building is a privilege,
               and I want to use it on things that matter.
-            </p>
-            <p className="personal-note">
-              Outside of work, I&apos;m drawn to ambitious visions of space—and to
-              the places that keep me grounded: San Francisco by the water and
-              time in the forest.
             </p>
             <dl className="details">
               <div><dt>Currently</dt><dd>Software Engineer at Rillet</dd></div>
