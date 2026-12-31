@@ -1,3 +1,19 @@
+import SatelliteMotion from "./SatelliteMotion";
+
+function Orbit({step}: {step: number}) {
+  return (
+    <svg className="orbit" viewBox="0 0 112 64" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="56" cy="32" r="19" opacity=".65"/>
+      <g transform="rotate(-22 56 32)">
+        <ellipse data-track="" cx="56" cy="32" rx="53" ry="12" opacity=".55"/>
+        <g data-phase={step / 4} transform={`translate(${56+53*Math.cos(step*1.57)} ${32+12*Math.sin(step*1.57)})`}>
+          <circle r="3.6" fill="var(--satellite, #b84e2b)" stroke="none"/>
+        </g>
+      </g>
+    </svg>
+  )
+}
+
 const Arrow = ({ down = false }: { down?: boolean }) => (
   <span className="arrow" aria-hidden="true">{down ? "↓\uFE0E" : "↗\uFE0E"}</span>
 );
@@ -120,13 +136,14 @@ const SunsetIcon = () => (
 export default function Home() {
   return (
     <main>
+      <SatelliteMotion />
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Erick Suarez, home">
           <span className="brand-mark" aria-hidden="true" />
           <span>Erick Suarez</span>
         </a>
         <nav aria-label="Primary navigation">
-          <a href="#work">Work</a>
+          <a href="#work">Experience</a>
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
           <a href="https://github.com/erick-suarez" target="_blank" rel="noreferrer">
@@ -140,24 +157,42 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-meta">
-          <p>Software Engineer · Backend Systems</p>
-          <p>37.7749° N · 122.4194° W</p>
+          <p>Software Engineer · AI Infrastructure & Backend Systems</p>
         </div>
-        <div className="orbit-marker" aria-hidden="true">
-          <span className="orbit-outer" />
-          <span className="orbit-inner" />
-          <i />
-          <p>EARTH / 01</p>
-        </div>
+        <figure className="earth">
+          <svg viewBox="0 0 360 312" aria-hidden="true" fill="none" stroke="currentColor">
+            <path d="M12 156H348M180 4V308" opacity=".36" strokeDasharray="3 5"/>
+            <circle cx="180" cy="156" r="136" opacity=".35"/>
+            {Array.from({length:60},(_,i) => (
+              <path key={i} d={i%5 ? "M180 20v3" : "M180 20v8"} transform={`rotate(${i*6} 180 156)`} opacity=".55"/>
+            ))}
+            <g transform="translate(180 156) rotate(23.4)">
+              <circle r="93" fill="#e5e9dd"/>
+              <g opacity=".52" strokeWidth=".8">
+                {[24,47,66,81,90].map(r=><ellipse key={r} rx={r} ry="93"/>)}
+                {[-90,-81,-66,-47,-24,0,24,47,66,81,90].map(y=>{
+                  const x=Math.sqrt(93**2-y**2)
+                  return <path key={y} d={`M${-x} ${y}H${x}`}/>
+                })}
+                <path d="M0 -110V110"/>
+              </g>
+            </g>
+            <ellipse data-track="" cx="180" cy="156" rx="180" ry="39" transform="rotate(-28 180 156)" strokeWidth="1.2"/>
+            <g transform="rotate(-28 180 156)">
+              <g data-phase="0.968" transform="translate(341 139)">
+                <circle r="6" fill="#b84e2b" stroke="var(--paper)" strokeWidth="2"/>
+              </g>
+            </g>
+          </svg>
+          <figcaption><strong>Earth / 01</strong><span>37.7749° N · 122.4194° W</span></figcaption>
+        </figure>
         <h1>
-          I build systems that scale
-          <span>and products that matter.</span>
+          I build infrastructure for AI
+          <span>and products from scratch.</span>
         </h1>
         <div className="hero-bottom">
           <p>
-            I&apos;m Erick. I build backend systems and zero-to-one products.
-            Previously built applications, improved ML data quality, and scaled infrastructure at Google and Coinbase. Currently
-            engineering at Rillet.
+            I&apos;m Erick, a software engineer in San Francisco. I build the platform behind Rillet’s internal AI agents. Before that, I worked on ML tools at Google and financial infrastructure at Coinbase.
           </p>
           <a className="underlined-link" href="#work">
             Explore my work <Arrow down />
@@ -167,10 +202,44 @@ export default function Home() {
 
       <section className="section" id="work" aria-labelledby="work-title">
         <div className="section-heading">
-          <p>01 / Experience</p>
-          <h2 id="work-title">Work at scale</h2>
+          <p aria-hidden="true">01</p>
+          <h2 id="work-title">Experience</h2>
+          <Orbit step={0} />
         </div>
 
+        <article className="rillet">
+          <header><strong>Rillet</strong><span>Software Engineer · AI Agent Platform</span><small>Current</small></header>
+          <ul className="tech-stack" aria-label="Rillet technologies">
+            <li>AWS</li>
+            <li>TypeScript</li>
+            <li>Go</li>
+          </ul>
+          <div className="story">
+            <div>
+              <h3>From a single gateway to an agent platform.</h3>
+              <p>I built Agent Gateway so people could connect AI agents to internal tools without asking an engineer for help. As product, engineering and support teams adopted it, I turned the experiment into a production service and built a workflow engine on top of it.</p>
+            </div>
+            <aside aria-label="Platform capabilities">
+              <div><b>Tool access</b>Teams choose which tools each agent can use and when it needs approval.</div>
+              <div><b>Workflows</b>The first agent I shipped on the engine replaced rule-based support ticket triage.</div>
+              <div><b>Memory</b>Agents pick up where earlier runs left off. People can review and edit what agents remember.</div>
+            </aside>
+          </div>
+          <details>
+            <summary>Read the engineering case study</summary>
+            <div className="chapters">
+              {[
+                ["One connection, many tools", "Product managers were among the first to try the gateway. They could connect their AI tools themselves. I then brought the same access to Slack, where teammates could ask questions about customers and tickets in plain language."],
+                ["Moving permissions safely", "When I split the gateway into its own service, I kept the existing permission checks in charge. The new service evaluated the same requests alongside them so I could spot disagreements before switching over."],
+                ["Testing on real tickets", "For the workflow engine’s first production use, I ran a triage agent alongside our support rules. The rules still routed tickets while I compared the agent’s decisions with theirs. Then I switched routing to the agent and retired the old automation."],
+                ["Giving people control over memory", "I built storage and tools that let agents pick up where an earlier run left off. People can inspect and edit what their agent remembers before it starts another session."],
+                ["Making idle time cheaper", "I set idle limits, reduced the size of agent environments and automated cleanup. In one month, weekly cloud spend for preview environments fell by about 75%."]
+              ].map(([title, body], i) => (
+                <section key={title}><small>0{i + 1}</small><h4>{title}</h4><p>{body}</p></section>
+              ))}
+            </div>
+          </details>
+        </article>
         <div className="featured-grid">
           {featuredWork.map((work) => (
             <article className={`featured-card featured-${work.tone}`} key={work.company}>
@@ -206,8 +275,9 @@ export default function Home() {
 
       <section className="section" id="projects" aria-labelledby="projects-title">
         <div className="section-heading">
-          <p>02 / Projects</p>
-          <h2 id="projects-title">Things I&apos;ve built</h2>
+          <p aria-hidden="true">02</p>
+          <h2 id="projects-title">Personal projects</h2>
+          <Orbit step={1} />
         </div>
 
         <div className="project-list">
@@ -241,8 +311,9 @@ export default function Home() {
 
       <section className="about section" id="about" aria-labelledby="about-title">
         <div className="section-heading">
-          <p>03 / About</p>
-          <h2 id="about-title">A little context</h2>
+          <p aria-hidden="true">03</p>
+          <h2 id="about-title">About me</h2>
+          <Orbit step={2} />
         </div>
         <div className="about-grid">
           <p className="about-lead">
@@ -264,7 +335,7 @@ export default function Home() {
             </p>
             <dl className="details">
               <div><dt>Currently</dt><dd>Software Engineer at Rillet</dd></div>
-              <div><dt>Strengths</dt><dd>Backend systems, product engineering</dd></div>
+              <div><dt>Strengths</dt><dd>AI infrastructure, backend systems, product engineering</dd></div>
               <div><dt>Education</dt><dd>B.S. Computer Science, UC Santa Barbara</dd></div>
             </dl>
           </div>
@@ -272,6 +343,7 @@ export default function Home() {
       </section>
 
       <section className="contact" aria-labelledby="contact-title">
+        <Orbit step={3} />
         <p>Have a hard problem worth solving?</p>
         <h2 id="contact-title">Let&apos;s talk.</h2>
         <div>
@@ -286,9 +358,10 @@ export default function Home() {
 
       <footer>
         <p>© 2026 Erick Suarez</p>
-        <p>Backend systems · Useful products</p>
+        <p>Earth / 01 · San Francisco</p>
         <a href="#top">Back to top ↑</a>
       </footer>
     </main>
   );
 }
+
