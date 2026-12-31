@@ -192,7 +192,7 @@ export default function Home() {
         </h1>
         <div className="hero-bottom">
           <p>
-            I&apos;m Erick, a software engineer in San Francisco. I build the platform behind Rillet’s internal AI agents. Before that, I worked on ML tools at Google and financial infrastructure at Coinbase.
+            I&apos;m Erick, a software engineer in San Francisco. I build Rillet’s internal agent platform. Before that, I worked on ML tools at Google and financial infrastructure at Coinbase.
           </p>
           <a className="underlined-link" href="#work">
             Explore my work <Arrow down />
@@ -208,7 +208,7 @@ export default function Home() {
         </div>
 
         <article className="rillet">
-          <header><strong>Rillet</strong><span>Software Engineer · AI Agent Platform</span><small>Current</small></header>
+          <header><strong>Rillet</strong><span>Software Engineer · Agent Platform</span><small>Current</small></header>
           <ul className="tech-stack" aria-label="Rillet technologies">
             <li>AWS</li>
             <li>TypeScript</li>
@@ -216,24 +216,26 @@ export default function Home() {
           </ul>
           <div className="story">
             <div>
-              <h3>From a single gateway to an agent platform.</h3>
-              <p>I built Agent Gateway so people could connect AI agents to internal tools without asking an engineer for help. As product, engineering and support teams adopted it, I turned the experiment into a production service and built a workflow engine on top of it.</p>
+              <h3>Bringing agents onto one platform.</h3>
+              <p>I defined the technical direction and built Rillet’s internal agent platform. I brought the teams behind conversational AI and agent-driven development together around a shared architecture. That simplified the infrastructure and gave teams a way to create and run their own agents.</p>
             </div>
             <aside aria-label="Platform capabilities">
-              <div><b>Tool access</b>Teams choose which tools each agent can use and when it needs approval.</div>
-              <div><b>Workflows</b>The first agent I shipped on the engine replaced rule-based support ticket triage.</div>
-              <div><b>Memory</b>Agents pick up where earlier runs left off. People can review and edit what agents remember.</div>
+              <div><b>Agent infrastructure</b>Agent Gateway controls which tools agents can use and when they need human approval.</div>
+              <div><b>Orchestration</b>Teams can trigger workflows from events and test changes alongside live processes.</div>
+              <div><b>Applied AI</b>I build and operate production agents for engineering, QA, and customer support.</div>
+              <div><b>Memory</b>People can review and edit what agents remember between runs.</div>
             </aside>
           </div>
           <details>
             <summary>Read the engineering case study</summary>
             <div className="chapters">
               {[
-                ["One connection, many tools", "Product managers were among the first to try the gateway. They could connect their AI tools themselves. I then brought the same access to Slack, where teammates could ask questions about customers and tickets in plain language."],
-                ["Moving permissions safely", "When I split the gateway into its own service, I kept the existing permission checks in charge. The new service evaluated the same requests alongside them so I could spot disagreements before switching over."],
-                ["Testing on real tickets", "For the workflow engine’s first production use, I ran a triage agent alongside our support rules. The rules still routed tickets while I compared the agent’s decisions with theirs. Then I switched routing to the agent and retired the old automation."],
+                ["Finding common ground", "Rillet had two independent products. One let people ask questions in chat. The other let engineers collaborate with agents to ship features. I worked with both teams to agree on what the products should share and how we could build it together."],
+                ["Building a shared platform", "Some agents already existed, but running a new one often meant keeping a laptop online or asking an engineer to wire it up. I built a common platform where teams could create and manage agents, with less infrastructure to maintain."],
+                ["Connecting tools and workflows", "I took Agent Gateway from experiment to production so agents could use internal tools under a common set of permissions. I also built a durable workflow engine with versioned plans, event triggers, and a shadow mode for testing changes safely."],
+                ["Running agents in production", "I built new agents and maintained existing ones across engineering, QA, and support. For support triage, I ran an agent alongside the existing rules and compared its decisions with theirs before switching over. For QA, an agent tests changes in preview environments and posts screenshots with its findings."],
                 ["Giving people control over memory", "I built storage and tools that let agents pick up where an earlier run left off. People can inspect and edit what their agent remembers before it starts another session."],
-                ["Making idle time cheaper", "I set idle limits, reduced the size of agent environments and automated cleanup. In one month, weekly cloud spend for preview environments fell by about 75%."]
+                ["Making idle time cheaper", "I set idle limits, reduced the size of agent environments and automated cleanup. In one month, weekly cloud spend for agent preview environments fell by about 75%."]
               ].map(([title, body], i) => (
                 <section key={title}><small>0{i + 1}</small><h4>{title}</h4><p>{body}</p></section>
               ))}
